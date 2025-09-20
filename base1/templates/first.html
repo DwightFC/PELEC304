@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+
+  <title>Quiz</title>
+  <style>
+    /* Reset */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family: Arial, Helvetica, sans-serif;
+      background:#0c0c0d;
+      color:#e6eef8;
+      line-height:1.5;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    /* NAV */
+    nav{
+      position:sticky;top:0;z-index:1000;
+      background: linear-gradient(90deg,#141414,#1f1f1f);
+      border-bottom:1px solid rgba(255,255,255,0.03);
+      padding:14px 28px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+    }
+    .logo{font-weight:700;color:#fff;text-decoration:none;font-size:1.15rem}
+    nav ul{list-style:none;display:flex;gap:18px;align-items:center;margin-left:auto}
+    nav a.navlink{
+      color:#cbd5e1;
+      text-decoration:none;
+      font-weight:600;
+      padding:6px 4px;
+      border-radius:4px;
+      transition: all .18s ease;
+    }
+    nav a.navlink:hover{color:#fff}
+    nav a.navlink.active{
+      color:#042f66;
+      background:#69a7ff;
+      box-shadow:0 6px 18px rgba(40,120,220,0.14);
+    }
+
+    /* hero */
+/* Hero Section */
+.hero {
+  background: radial-gradient(circle at 20% 20%, #1a1f2e, #0d1117);
+  color: white;
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero * {
+  position: relative;
+  z-index: 1; /* keeps text + button above stars */
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: url("https://www.transparenttextures.com/patterns/stardust.png");
+  opacity: 0.2;
+  animation: stars 60s linear infinite;
+  z-index: 0;
+}
+
+.hero h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(2rem, 5vw, 3.5rem); /* scales with screen size */
+  margin-bottom: 1rem;
+  letter-spacing: 2px;
+  text-shadow: 0 0 10px #4da6ff, 0 0 20px #4da6ff;
+}
+
+.hero p {
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+  font-weight: 400;
+  max-width: 700px;
+  margin: 0 auto 2rem auto;
+  color: #bbb;
+  line-height: 1.6;
+}
+
+.hero .btn {
+  background: #4da6ff;
+  color: white;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.2rem;
+  padding: 0.8rem 2rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px #4da6ff, 0 0 20px #4da6ff;
+}
+
+.hero .btn:hover {
+  background: #3385cc;
+  box-shadow: 0 0 15px #4da6ff, 0 0 30px #4da6ff, 0 0 45px #4da6ff;
+  transform: scale(1.05);
+}
+
+@keyframes stars {
+  from { background-position: 0 0; }
+  to { background-position: 10000px 10000px; }
+}
+
+    body {
+  font-family: 'Roboto', sans-serif;
+  line-height: 1.6;
+  scroll-behavior: smooth;
+  color: #ddd;
+  background: #0d1117;
+}
+
+
+    /* products */
+    .products{max-width:1200px;margin:40px auto;padding:0 20px}
+    .products h2{text-align:center;color:#78b6ff;margin-bottom:22px;font-size:1.75rem}
+
+    .product-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:20px;
+    }
+
+    .product-card{
+      background:#121214;
+      border:1px solid rgba(255,255,255,0.03);
+      border-radius:10px;
+      padding:14px;
+      box-shadow:0 6px 20px rgba(2,6,12,0.6);
+      transition:transform .18s ease, box-shadow .18s ease;
+      display:flex;
+      flex-direction:column;
+      align-items:stretch;
+      min-height:360px;
+    }
+    .product-card:hover{transform:translateY(-6px); box-shadow:0 10px 30px rgba(2,6,12,0.7)}
+
+    /* image area: fixed height, centered content */
+    .product-card .img {
+        width: 100%;
+        height: 200px;       /* fixed uniform height */
+        border-radius: 8px;
+        overflow: hidden;
+        margin-bottom: 12px;
+        background: #0b0b0c;
+        }
+
+    .product-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;   
+        object-position: center;
+        display: block;
+        }
+
+    .product-card h3{color:#eaf2ff;font-size:1.05rem;margin:6px 0}
+    .product-card p{color:#aab9d4;flex:1;margin-bottom:14px;font-size:0.95rem}
+
+    .product-card .actions{display:flex;gap:8px;align-items:center;justify-content:flex-start}
+    .product-card button{
+      background:#69a7ff;
+      color:#042f66;
+      border:none;
+      padding:8px 12px;
+      border-radius:8px;
+      font-weight:700;
+      cursor:pointer;
+      transition:background .15s ease, transform .12s ease;
+    }
+    .product-card button:hover{background:#4f8fe0; transform:translateY(-2px)}
+
+    /* Features Section */
+.features {
+  padding: 4rem 2rem;
+  max-width: 1200px;
+  margin: auto;
+  text-align: center;
+}
+
+.features h2 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  color: #4da6ff;
+  text-shadow: 0 0 8px #4da6ff;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.feature-card {
+  background: #161b22;
+  border: 1px solid #2c2f36;
+  border-radius: 12px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  color: #ddd;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.feature-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 20px rgba(77, 166, 255, 0.5);
+}
+
+.feature-card i {
+  font-size: 2.5rem;
+  color: #4da6ff;
+  margin-bottom: 1rem;
+}
+
+.feature-card h3 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.4rem;
+  margin-bottom: 0.8rem;
+  color: #fff;
+}
+
+.feature-card p {
+  font-size: 1rem;
+  color: #aaa;
+}
+
+/* About Section */
+.about {
+  background: #0d1117;
+  padding: 4rem 2rem;
+  color: #ddd;
+}
+
+.about-content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  align-items: center;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.about-text {
+  flex: 1 1 500px;
+}
+
+.about-text h2 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 2.5rem;
+  color: #4da6ff;
+  margin-bottom: 1.5rem;
+  text-shadow: 0 0 8px #4da6ff;
+}
+
+.about-text p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+  color: #aaa;
+}
+
+.about-image {
+  flex: 1 1 400px;
+  text-align: center;
+}
+
+.about-image img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(77, 166, 255, 0.4);
+  transition: transform 0.3s ease;
+}
+
+.about-image img:hover {
+  transform: scale(1.05);
+}
+
+/* Contact Section */
+.contact {
+  background: #0a0a0a; /* darker background */
+  color: #e0e0e0;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.contact h2 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  color: #4facfe; /* neon blue */
+}
+
+.contact p {
+  font-size: 1rem;
+  margin-bottom: 30px;
+  color: #aaa;
+}
+
+.contact-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+/* Form */
+.contact-form {
+  flex: 1 1 350px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  outline: none;
+  font-size: 1rem;
+  background: #1a1a1a;
+  color: #e0e0e0;
+  border: 1px solid #333;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #4facfe;
+  box-shadow: 0 0 8px #4facfe;
+}
+
+.contact-form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.contact-form button {
+  padding: 12px;
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.contact-form button:hover {
+  background: linear-gradient(135deg, #00f2fe, #4facfe);
+  box-shadow: 0 0 12px #00f2fe;
+}
+
+/* Contact Info */
+.contact-info {
+  flex: 1 1 300px;
+  text-align: left;
+}
+
+.contact-info h3 {
+  margin-bottom: 15px;
+  color: #00f2fe; /* glowing cyan */
+}
+
+.contact-info p {
+  margin: 8px 0;
+  color: #ccc;
+}
+
+
+    /* placeholders */
+    .placeholder{
+      margin:36px 0;
+      padding:36px 20px;
+      background:#0e0e10;
+      border-top:1px solid rgba(255,255,255,0.02);
+      text-align:center;
+      color:#9fb1d6;
+    }
+
+    /* responsive */
+    @media (max-width:760px){
+      nav{padding:12px 16px}
+      .hero{padding:36px 12px}
+      .product-card{min-height:320px}
+    }
+
+
+        /* Footer */
+    .footer {
+    background: #0e0e10;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 30px 20px;
+    margin-top: 40px;
+    }
+
+    .footer-content {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+    }
+
+    .footer-content p {
+    color: #9fb1d6;
+    font-size: 0.9rem;
+    }
+
+    .footer-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    }
+
+    .footer-links a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+    color: #69a7ff;
+    }
+
+  </style>
+</head>
+<body>
+  <nav>
+    <a class="logo" href="#home">G2games</a>
+
+    <ul>
+      <li><a class="navlink active" href="#home">Home</a></li>
+      <li><a class="navlink" href="#products">Products</a></li>
+      <li><a class="navlink" href="#features">Features</a></li>
+      <li><a class="navlink" href="#about">About</a></li>
+      <li><a class="navlink" href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section id="home" class="hero">
+    <h1>Landing Page</h1>
+    <p>games that you should be playing</p>
+    <a href="#products" class="btn">Browse Games</a>
+  </section>
+
+ <section class="products" id="products">
+  <h2>Our Products</h2>
+  <div class="product-grid">
+    {% for product in products %}
+      <div class="product-card">
+        <img src="{{ product.image_url }}" alt="{{ product.name }}">
+        <h3>{{ product.name }}</h3>
+        <p>{{ product.description }}</p>
+        <button>View Details</button>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+
+
+  <!-- Features Section -->
+<section class="features" id="features">
+  <h2>Why Choose Us?</h2>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <i>🎮</i>
+      <h3>"Huge" Game Library</h3>
+      <p>From indie gems to big hits, explore a wide collection of games for every taste.</p>
+    </div>
+    <div class="feature-card">
+      <i>⚡</i>
+      <h3>Instant Access</h3>
+      <p>Buy today, play today! Get instant access to your favorite games in 1 place.</p>
+    </div>
+    <div class="feature-card">
+      <i>🤝</i>
+      <h3>Community Driven</h3>
+      <p>Join a passionate community of gamers sharing tips, guides, and fun moments.</p>
+    </div>
+    <div class="feature-card">
+      <i>🏆</i>
+      <h3>Exclusive Rewards</h3>
+      <p>Earn achievements, unlock rewards, and level up your profile as you play.</p>
+    </div>
+    <div class="feature-card">
+      <i>🌍</i>
+      <h3>Global Multiplayer</h3>
+      <p>Play with friends (or rivals) from all over the world in epic online matches.</p>
+    </div>
+    <div class="feature-card">
+      <i>💎</i>
+      <h3>Special Deals</h3>
+      <p>Enjoy discounts, bundles, and seasonal sales you won’t find anywhere else.</p>
+    </div>
+  </div>
+</section>
+
+
+
+ <!-- About Section -->
+<section class="about" id="about">
+  <div class="about-content">
+    <div class="about-text">
+      <h2>About Us</h2>
+      <p>
+        At G2games, we believe gaming is more than just entertainment—it's about
+        stories, friendships, and epic experiences. Our mission is to bring the
+        best games together in one place, so every player can discover something new.
+      </p>
+      <p>
+        Whether you're into fast-paced action, relaxing adventures, or competitive
+        esports, we’ve got a world waiting for you. Join us and level up your gaming journey!
+      </p>
+    </div>
+    <div class="about-image">
+      <img src="https://scontent.fmnl13-2.fna.fbcdn.net/v/t39.30808-1/536271664_1903556153828853_1344844477988795619_n.jpg?stp=dst-jpg_s200x200_tt6&_nc_cat=106&ccb=1-7&_nc_sid=e99d92&_nc_eui2=AeEMK-SceeBHRODv4gLDPVWoPX3GrJRgkcc9fcaslGCRx7wwvBAWZsnTnIpnH3TUgS1A_8EeZX7tzIT_KwttnjM-&_nc_ohc=ZGuhfe9ihaUQ7kNvwFdkp-M&_nc_oc=AdkPGQhjuYBYTIC4xazWk6O79dG7qYrvpD3Nx2Cz0Smoya_FdrJbvB1BIEiAK-Psx7Ha3yoXSL3g2H2Dt7nok7gi&_nc_zt=24&_nc_ht=scontent.fmnl13-2.fna&_nc_gid=ofPNi_Tj1awOAiKUlrJPBA&oh=00_Afa7bOR-_HNytYu41x728Ubb7dfSpf4xiJ8ZjbMI8Kzq5Q&oe=68D42D6C" alt="Gaming Illustration">
+    </div>
+  </div>
+</section>
+
+  <section id="contact" class="contact">
+  <div class="contact-container">
+    <h2>Contact Us</h2>
+    <p>Got questions, suggestions, or game recommendations? Reach out to us!</p>
+    
+    <div class="contact-content">
+      <!-- Contact Form -->
+      <form class="contact-form">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+
+      <!-- Contact Info -->
+      <div class="contact-info">
+        <h3>Get in Touch</h3>
+        <p>📧 Email: akokyle10@gmail.com</p>
+        <p>🐦 ign: flay</p>
+        <p>📍 Location: Mama mo</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-content">
+    <p>&copy; 2025 G2games. All rights reserved.</p>
+    <ul class="footer-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</footer>
+
+
+  <script>
+    // highlight active nav link (on scroll + clicks)
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('nav a.navlink');
+
+    function setActiveById(id) {
+      navLinks.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === `#${id}`);
+      });
+    }
+
+    // on scroll, determine which section is visible
+    function onScroll() {
+      let current = sections[0].id;
+      sections.forEach(section => {
+        const top = section.offsetTop - 80; // account for nav
+        if (pageYOffset >= top) current = section.id;
+      });
+      setActiveById(current);
+    }
+
+    window.addEventListener('scroll', onScroll, {passive:true});
+    window.addEventListener('load', onScroll);
+
+    // make clicks instantly show active state (and still scroll smoothly)
+    navLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        // small delay so smooth scroll starts, but show active immediately
+        setActiveById(link.getAttribute('href').slice(1));
+      });
+    });
+  </script>
+</body>
+</html>
